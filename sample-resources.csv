@@ -1,0 +1,4 @@
+name,provider,type,owner,team,monthlyCost,usagePercent,lastUsedDate
+dev-api-server,AWS,EC2,Alex,Platform,180.00,8,2025-10-15
+old-database-cluster,Azure,SQL,Sam,Data,420.50,3,2025-09-01
+analytics-worker,GCP,Compute,Jordan,Analytics,95.25,24,2025-11-20
