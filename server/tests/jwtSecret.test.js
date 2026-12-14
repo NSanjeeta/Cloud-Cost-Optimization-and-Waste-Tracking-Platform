@@ -17,8 +17,24 @@ describe("JWT secret validation", () => {
     ).toBe("K7$mR2!xV9#qL4@wP8^cT6&nB3*zF5!a");
   });
 
+  test("rejects a missing JWT secret", () => {
+    const secretBeforeTest = process.env.JWT_SECRET;
+    delete process.env.JWT_SECRET;
+
+    try {
+      expect(() => validateJwtSecret()).toThrow(
+        "JWT_SECRET must be a non-default, high-entropy value of at least 32 bytes"
+      );
+    } finally {
+      if (secretBeforeTest === undefined) {
+        delete process.env.JWT_SECRET;
+      } else {
+        process.env.JWT_SECRET = secretBeforeTest;
+      }
+    }
+  });
+
   test.each([
-    ["missing", undefined],
     ["short", "tiny-secret"],
     ["default placeholder", "replace-with-a-long-random-secret"],
     ["repeated characters", "a".repeat(40)],
