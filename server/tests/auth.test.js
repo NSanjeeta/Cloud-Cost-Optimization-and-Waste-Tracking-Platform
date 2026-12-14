@@ -7,7 +7,7 @@ const {
 } = require("./testDatabase");
 
 beforeAll(async () => {
-  process.env.JWT_SECRET = "test-only-secret-that-is-long-enough";
+  process.env.JWT_SECRET = "K7$mR2!xV9#qL4@wP8^cT6&nB3*zF5!a";
   await connectTestDatabase();
 });
 
@@ -58,6 +58,54 @@ describe("authentication API", () => {
     expect(response.status).toBe(400);
     expect(response.body.errors.length).toBeGreaterThan(0);
     expect(await User.countDocuments()).toBe(0);
+  });
+
+  test("accepts passwords exactly 72 UTF-8 bytes including punctuation and multibyte text", async () => {
+    const passwords = [
+      "!".repeat(72),
+      "\u{1F680}".repeat(18)
+    ];
+
+    for (const [index, password] of passwords.entries()) {
+      expect(Buffer.byteLength(password, "utf8")).toBe(72);
+      const response = await request(app).post("/api/auth/register").send({
+        name: "Boundary Test",
+        email: `boundary${index}@example.com`,
+        password
+      });
+
+      expect(response.status).toBe(201);
+      const login = await request(app).post("/api/auth/login").send({
+        email: `boundary${index}@example.com`,
+        password
+      });
+      expect(login.status).toBe(200);
+    }
+  });
+
+  test.each([
+    ["ASCII", "a".repeat(73)],
+    ["special characters", "!".repeat(73)],
+    ["multibyte characters", "\u{1F680}".repeat(19)]
+  ])("rejects registration passwords over 72 bytes (%s)", async (_type, password) => {
+    expect(Buffer.byteLength(password, "utf8")).toBeGreaterThan(72);
+    const response = await request(app).post("/api/auth/register").send({
+      name: "Boundary Test",
+      email: "over-limit@example.com",
+      password
+    });
+
+    expect(response.status).toBe(400);
+    expect(await User.countDocuments()).toBe(0);
+  });
+
+  test("rejects an oversized password at login validation", async () => {
+    const response = await request(app).post("/api/auth/login").send({
+      email: "engineer@example.com",
+      password: "\u{1F680}".repeat(19)
+    });
+
+    expect(response.status).toBe(400);
   });
 
   test("logs in with valid credentials and rejects invalid credentials", async () => {

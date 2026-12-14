@@ -2,16 +2,17 @@ require("dotenv").config();
 const bcrypt = require("bcryptjs");
 const connectDatabase = require("../config/database");
 const configureDnsServers = require("../config/dns");
+const { validateJwtSecret } = require("../config/jwtSecret");
 const User = require("../models/User");
+const { validateAdminPassword } = require("../utils/passwordValidation");
 
 async function seedAdmin() {
   const { ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
   if (!ADMIN_NAME || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
     throw new Error("ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD are required");
   }
-  if (ADMIN_PASSWORD.length < 10) {
-    throw new Error("ADMIN_PASSWORD must be at least 10 characters");
-  }
+  validateAdminPassword(ADMIN_PASSWORD);
+  validateJwtSecret();
 
   configureDnsServers();
   await connectDatabase();

@@ -1,15 +1,12 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const { validateJwtSecret } = require("../config/jwtSecret");
 const User = require("../models/User");
 
 function createToken(user) {
-  if (!process.env.JWT_SECRET) {
-    throw new Error("JWT_SECRET must be configured");
-  }
-
   return jwt.sign(
     { sub: user.id, role: user.role },
-    process.env.JWT_SECRET,
+    validateJwtSecret(),
     { expiresIn: process.env.JWT_EXPIRES_IN || "1d" }
   );
 }

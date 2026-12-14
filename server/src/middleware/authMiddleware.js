@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const { validateJwtSecret } = require("../config/jwtSecret");
 const User = require("../models/User");
 
 async function requireAuth(req, res, next) {
@@ -12,11 +13,7 @@ async function requireAuth(req, res, next) {
   }
 
   try {
-    if (!process.env.JWT_SECRET) {
-      throw new Error("JWT_SECRET must be configured");
-    }
-
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    const payload = jwt.verify(token, validateJwtSecret());
     const user = await User.findById(payload.sub);
     if (!user) {
       return res.status(401).json({ message: "Invalid authentication token" });
@@ -25,7 +22,11 @@ async function requireAuth(req, res, next) {
     req.user = user;
     return next();
   } catch (error) {
-    if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError") {
+    if (
+      error.name === "JsonWebTokenError" ||
+      error.name === "TokenExpiredError" ||
+      error.name === "CastError"
+    ) {
       return res.status(401).json({ message: "Invalid authentication token" });
     }
     return next(error);

@@ -2,10 +2,18 @@ require("dotenv").config();
 const app = require("./app");
 const connectDatabase = require("./config/database");
 const configureDnsServers = require("./config/dns");
+const { validateJwtSecret } = require("./config/jwtSecret");
 
 const port = process.env.PORT || 5000;
 
-configureDnsServers();
+try {
+  configureDnsServers();
+  validateJwtSecret();
+} catch {
+  console.error("Invalid server configuration. Check JWT_SECRET and DNS_SERVERS.");
+  process.exit(1);
+}
+
 connectDatabase()
   .then(() => {
     app.listen(port, () => {
