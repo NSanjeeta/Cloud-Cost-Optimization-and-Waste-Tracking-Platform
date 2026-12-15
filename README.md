@@ -129,15 +129,15 @@ npm run dev --prefix client
 
 ## 7. Screenshots
 
-> Replace these with your own images in a `screenshots/` folder.
+> 
 
 | | |
 |---|---|
 | ![Login](screenshots/login.png) | ![Dashboard](screenshots/dashboard.png) |
-| ![Resources](screenshots/resources.png) | ![CSV upload errors](screenshots/csv-upload.png) |
+| ![Resources](screenshots/resource.png) | ![CSV upload errors](screenshots/csv-upload.png) |
 | ![Rules](screenshots/rules.png) | ![Approvals](screenshots/approvals.png) |
 
-Demo video: **[add link]**
+
 
 ## 8. Testing
 
@@ -146,7 +146,7 @@ npm test --prefix server -- --runInBand
 npm run build --prefix client
 ```
 
-**[Update the number]** tests across 11 suites cover authentication, role and ownership checks, resource CRUD, CSV edge cases, waste rules, the approval workflow, the dashboard, and security settings.
+67 tests across 11 suites cover authentication, role and ownership checks, resource CRUD, CSV edge cases, waste rules, the approval workflow, the dashboard, and security settings.
 
 Tests run against `cloudsaver_test` only. The test helper refuses to run if the test URI matches the development database, because the tests clear their collections.
 
