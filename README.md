@@ -174,7 +174,7 @@ I used the Code0 VS Code extension for planning, writing, reviewing and debuggin
 - Found, during manual testing, that two rules on one resource double counted savings on the dashboard, and fixed the dashboard to count the largest saving per resource
 - Read the changed files and can explain the request flow from route to database
 
-I also used a separate AI assistant (Claude) for choosing the project idea, understanding output and planning my time. *[Edit this line to match what you actually did.]* My Code0 usage allowance ran out before the final review, so the later phases were verified by tests and manual testing.
+I also used a separate AI assistant (Claude) for choosing the project idea, understanding output and planning my time.  My Code0 usage allowance ran out before the final review, so the later phases were verified by tests and manual testing.
 
 ## 10. Known limitations
 
