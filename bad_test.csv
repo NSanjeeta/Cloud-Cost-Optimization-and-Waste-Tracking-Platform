@@ -1,0 +1,5 @@
+name,provider,type,owner,team,monthlyCost,usagePercent,lastUsedDate
+good-server,AWS,EC2,Alex,Platform,50,12,2026-12-01
+bad-date,AWS,EC2,Alex,Platform,50,12,2025-02-30
+bad-cost,AWS,EC2,Alex,Platform,0x10,12,2026-12-01
+bad-provider,Oracle,EC2,Alex,Platform,50,12,2026-12-01

@@ -11,27 +11,35 @@ async function getDashboardSummary() {
       { $group: { _id: "$team", monthlySpend: { $sum: "$monthlyCost" } } },
       { $sort: { monthlySpend: -1 } }
     ]),
-    Recommendation.aggregate([
+        Recommendation.aggregate([
+      {
+        $addFields: {
+          bucket: {
+            $switch: {
+              branches: [
+                { case: { $in: ["$status", ["Flagged", "Requested"]] }, then: "potential" },
+                { case: { $eq: ["$status", "Resolved"] }, then: "achieved" }
+              ],
+              default: null
+            }
+          }
+        }
+      },
+      { $match: { bucket: { $ne: null } } },
+      {
+        $group: {
+          _id: { resource: "$resource", bucket: "$bucket" },
+          saving: { $max: "$estimatedMonthlySaving" }
+        }
+      },
       {
         $group: {
           _id: null,
           potential: {
-            $sum: {
-              $cond: [
-                { $in: ["$status", ["Flagged", "Requested"]] },
-                "$estimatedMonthlySaving",
-                0
-              ]
-            }
+            $sum: { $cond: [{ $eq: ["$_id.bucket", "potential"] }, "$saving", 0] }
           },
           achieved: {
-            $sum: {
-              $cond: [
-                { $eq: ["$status", "Resolved"] },
-                "$estimatedMonthlySaving",
-                0
-              ]
-            }
+            $sum: { $cond: [{ $eq: ["$_id.bucket", "achieved"] }, "$saving", 0] }
           }
         }
       }
