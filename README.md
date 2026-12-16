@@ -187,3 +187,7 @@ I also used a separate AI assistant (Claude) for choosing the project idea, unde
 - **Login rate limiting is in memory**, so it suits a single server. Multiple servers would need a shared store.
 - **20 moderate `npm audit` findings remain** in development tools (Jest and nodemon). Fixing them needs breaking upgrades.
 - Deployed demo is not provided; run locally using the steps above.
+
+## 11. Live Demo
+
+**Application:** https://cloud-saver-seven.vercel.app
